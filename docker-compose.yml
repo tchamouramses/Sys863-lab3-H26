@@ -7,8 +7,8 @@ services:
     ports:
       - "5100:5000"
     volumes:
-      # Mount model artifacts so you can retrain locally and restart without rebuilding
-      - ./lgbm_surrogate:/app/lgbm_surrogate:ro
+      # Mount model artifacts (read-write so /retrain can persist new model files)
+      - ./lgbm_surrogate:/app/lgbm_surrogate
     environment:
       - PYTHONUNBUFFERED=1
     restart: unless-stopped
