@@ -1,0 +1,197 @@
+{
+  "feature_cols": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall",
+    "label",
+    "soil_moisture",
+    "soil_type",
+    "sunlight_exposure",
+    "wind_speed",
+    "co2_concentration",
+    "organic_matter",
+    "irrigation_frequency",
+    "crop_density",
+    "pest_pressure",
+    "fertilizer_usage",
+    "growth_stage",
+    "urban_area_proximity",
+    "water_source_type",
+    "frost_risk"
+  ],
+  "decision_vars": [
+    "fertilizer_usage",
+    "irrigation_frequency"
+  ],
+  "target": "water_usage_efficiency",
+  "cat_encoders": {
+    "label": [
+      "apple",
+      "banana",
+      "blackgram",
+      "chickpea",
+      "coconut",
+      "coffee",
+      "cotton",
+      "grapes",
+      "jute",
+      "kidneybeans",
+      "lentil",
+      "maize",
+      "mango",
+      "mothbeans",
+      "mungbean",
+      "muskmelon",
+      "orange",
+      "papaya",
+      "pigeonpeas",
+      "pomegranate",
+      "rice",
+      "watermelon"
+    ]
+  },
+  "feature_stats": {
+    "N": {
+      "mean": 50.551818181818184,
+      "min": 0.0,
+      "max": 140.0,
+      "is_integer": true
+    },
+    "P": {
+      "mean": 53.36272727272727,
+      "min": 5.0,
+      "max": 145.0,
+      "is_integer": true
+    },
+    "K": {
+      "mean": 48.14909090909091,
+      "min": 5.0,
+      "max": 205.0,
+      "is_integer": true
+    },
+    "temperature": {
+      "mean": 25.616243851779544,
+      "min": 8.825674745,
+      "max": 43.67549305,
+      "is_integer": false
+    },
+    "humidity": {
+      "mean": 71.48177921778637,
+      "min": 14.25803981,
+      "max": 99.98187601,
+      "is_integer": false
+    },
+    "ph": {
+      "mean": 6.469480065256364,
+      "min": 3.504752314,
+      "max": 9.93509073,
+      "is_integer": false
+    },
+    "rainfall": {
+      "mean": 103.46365541576817,
+      "min": 20.21126747,
+      "max": 298.5601175,
+      "is_integer": false
+    },
+    "label": {
+      "mean": 10.5,
+      "min": 0.0,
+      "max": 21.0,
+      "is_integer": true
+    },
+    "soil_moisture": {
+      "mean": 20.151387783041407,
+      "min": 10.02426042785048,
+      "max": 29.997859652841264,
+      "is_integer": false
+    },
+    "soil_type": {
+      "mean": 1.9913636363636364,
+      "min": 1.0,
+      "max": 3.0,
+      "is_integer": true
+    },
+    "sunlight_exposure": {
+      "mean": 8.570609495563405,
+      "min": 5.000710080682302,
+      "max": 11.991041166034698,
+      "is_integer": false
+    },
+    "wind_speed": {
+      "mean": 10.17093885817257,
+      "min": 0.0028699831011058,
+      "max": 19.991293973622305,
+      "is_integer": false
+    },
+    "co2_concentration": {
+      "mean": 399.64751350670343,
+      "min": 350.0013849350592,
+      "max": 449.9843895315361,
+      "is_integer": false
+    },
+    "organic_matter": {
+      "mean": 5.465652199586001,
+      "min": 1.003337922269687,
+      "max": 9.99999015034425,
+      "is_integer": false
+    },
+    "irrigation_frequency": {
+      "mean": 3.515,
+      "min": 1.0,
+      "max": 6.0,
+      "is_integer": true
+    },
+    "crop_density": {
+      "mean": 12.344959053442928,
+      "min": 5.004340767425479,
+      "max": 19.988474247705994,
+      "is_integer": false
+    },
+    "pest_pressure": {
+      "mean": 49.85070135723414,
+      "min": 0.0381033382592321,
+      "max": 99.98384949755518,
+      "is_integer": false
+    },
+    "fertilizer_usage": {
+      "mean": 125.84640340800853,
+      "min": 50.20999036684216,
+      "max": 199.98216584521697,
+      "is_integer": false
+    },
+    "growth_stage": {
+      "mean": 1.9995454545454545,
+      "min": 1.0,
+      "max": 3.0,
+      "is_integer": true
+    },
+    "urban_area_proximity": {
+      "mean": 24.801013046010638,
+      "min": 0.0177564878703462,
+      "max": 49.99204584876098,
+      "is_integer": false
+    },
+    "water_source_type": {
+      "mean": 2.0036363636363634,
+      "min": 1.0,
+      "max": 3.0,
+      "is_integer": true
+    },
+    "frost_risk": {
+      "mean": 50.30470097952757,
+      "min": 0.0549113208661022,
+      "max": 99.95727435075142,
+      "is_integer": false
+    }
+  },
+  "target_stats": {
+    "min": 1.002106323932241,
+    "max": 4.9971303231714455,
+    "mean": 2.9902682170774653
+  },
+  "n_training_rows": 2200
+}

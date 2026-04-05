@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crop_recommendation_api
+    ports:
+      - "5100:5000"
+    volumes:
+      # Mount model artifacts so you can retrain locally and restart without rebuilding
+      - ./lgbm_surrogate:/app/lgbm_surrogate:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
