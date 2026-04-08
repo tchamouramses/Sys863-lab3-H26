@@ -17,10 +17,13 @@ Run
 
 from flask import Flask
 
+from blob_storage import download_csv_from_blob
 from routes import docs_bp, predict_bp, retrain_bp, schema_bp
 
 
 def create_app() -> Flask:
+    download_csv_from_blob()
+
     app = Flask(__name__)
     app.register_blueprint(docs_bp)
     app.register_blueprint(schema_bp)

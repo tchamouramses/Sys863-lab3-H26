@@ -3,7 +3,8 @@ import sys
 
 from flask import Blueprint, jsonify, request
 
-from config import RETRAIN_TIMEOUT, TRAIN_SCRIPT
+from blob_storage import download_csv_from_blob
+from config import RETRAIN_API_TOKEN, RETRAIN_TIMEOUT, TRAIN_SCRIPT
 from model import reload_model
 
 bp = Blueprint("retrain", __name__)
@@ -12,12 +13,21 @@ bp = Blueprint("retrain", __name__)
 @bp.route("/retrain", methods=["POST"])
 def retrain():
     """Retrain the model by running train_model.py with optional CLI flags."""
+    auth = request.headers.get("Authorization", "")
+    if not RETRAIN_API_TOKEN or auth != f"Bearer {RETRAIN_API_TOKEN}":
+        return jsonify({"error": "Unauthorized."}), 401
+
     body = request.get_json(silent=True) or {}
     if not isinstance(body, dict):
         return jsonify({"error": "Request body must be a JSON object."}), 400
 
     if not TRAIN_SCRIPT.exists():
         return jsonify({"error": f"{TRAIN_SCRIPT} not found in the working directory."}), 500
+
+    try:
+        download_csv_from_blob()
+    except Exception as exc:
+        return jsonify({"error": f"Failed to download CSV from blob: {exc}"}), 500
 
     cmd = [sys.executable, str(TRAIN_SCRIPT)]
 

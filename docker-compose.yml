@@ -11,6 +11,11 @@ services:
       - ./lgbm_surrogate:/app/lgbm_surrogate
     environment:
       - PYTHONUNBUFFERED=1
+      - AZURE_ACCOUNT_NAME=${AZURE_ACCOUNT_NAME}
+      - AZURE_ACCOUNT_KEY=${AZURE_ACCOUNT_KEY}
+      - AZURE_CONTAINER_NAME=${AZURE_CONTAINER_NAME}
+      - AZURE_BLOB_NAME=${AZURE_BLOB_NAME}
+      - RETRAIN_API_TOKEN=${RETRAIN_API_TOKEN}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
